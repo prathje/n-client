@@ -196,7 +196,7 @@ public:
 	plain_range_sorted slice(unsigned start, unsigned count)
 	{
 		return plain_range_sorted(parent::begin+start, parent::begin+start+count);
-	}
+    }
 };
 
 template<class R>
@@ -225,10 +225,10 @@ public:
 };
 
 template<class R> reverse_range<R> reverse(R range) {
-	return reverse_range<R>(range);
+   return reverse_range<R>(range);
 }
 template<class R> R reverse(reverse_range<R> range) {
-	return range.range;
+   return range.range;
 }
 
 #endif // TL_FILE_RANGE_HPP

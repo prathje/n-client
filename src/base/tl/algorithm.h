@@ -8,7 +8,7 @@
 
 /*
 	insert 4
-		v
+	      v
 	1 2 3 4 5 6
 
 */
@@ -99,18 +99,37 @@ void sort_bubble(R range)
 	}
 }
 
-/*
 template<class R>
-void sort_quick(R range)
+void sort_quick(R range, int left, int right)
 {
-	concept_index::check(range);
-}*/
+    if (left < right)
+    {
 
+        static typename R::type pivot;
+        pivot = range.index(right);
+        int l = left;
+        int r = right;
+        do
+        {
+            while (range.index(l) < pivot) l++;
+            while (pivot < range.index(r)) r--;
+            if (l <= r)
+            {
+                swap(range.index(r), range.index(l));
+                l++;
+                r--;
+            }
+        } while (l <= r);
+        sort_quick(range, left, r);
+        sort_quick(range, l, right);
+    }
+}
 
 template<class R>
 void sort(R range)
 {
-	sort_bubble(range);
+	//sort_bubble(range);
+	sort_quick(range, 0, range.size() - 1);
 }
 
 
